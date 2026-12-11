@@ -1,0 +1,5 @@
+# Whisper (openai-whisper, used for voice-distress detection) shells out to
+# the `ffmpeg` binary for audio decoding - it isn't a pip package, so it has
+# to be provided as a system package in the build image.
+[phases.setup]
+nixPkgs = ["ffmpeg"]

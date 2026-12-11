@@ -1,0 +1,21 @@
+fastapi>=0.111
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+pillow>=10.3
+ultralytics>=8.2
+
+# openai-whisper handles voice transcription. It requires the `ffmpeg`
+# binary to be available on your system PATH (e.g. `choco install ffmpeg`
+# on Windows, `apt install ffmpeg` on Linux, `brew install ffmpeg` on macOS).
+openai-whisper>=20231117
+
+# sentence-transformers powers crime-report duplicate detection (semantic
+# similarity between report descriptions). torch is already pulled in
+# transitively by ultralytics/openai-whisper above.
+sentence-transformers>=3.0
+
+# facenet-pytorch powers police-registration selfie vs ID-card face
+# matching. Chosen over face_recognition/dlib because it installs from pure
+# pip wheels (dlib needs CMake + a C++ toolchain on Windows) and reuses the
+# torch install already pulled in above.
+facenet-pytorch>=2.5

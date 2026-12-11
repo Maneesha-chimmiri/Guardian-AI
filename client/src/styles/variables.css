@@ -1,0 +1,27 @@
+:root{
+
+/* Colors */
+
+--primary:#2563EB;
+--secondary:#7C3AED;
+--success:#10B981;
+--danger:#EF4444;
+--warning:#F59E0B;
+--dark:#0F172A;
+--light:#F8FAFC;
+--white:#ffffff;
+--gray:#64748B;
+--border:#E5E7EB;
+
+/* Radius */
+
+--radius-sm:8px;
+--radius-md:12px;
+--radius-lg:18px;
+--radius-xl:25px;
+
+/* Shadow */
+
+--shadow:0 10px 30px rgba(0,0,0,.08);
+
+}

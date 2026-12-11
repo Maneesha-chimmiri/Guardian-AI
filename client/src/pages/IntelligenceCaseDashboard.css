@@ -1,0 +1,266 @@
+.icd-page {
+  padding: 30px;
+}
+
+.icd-page > p {
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.icd-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.icd-filter-pill {
+  padding: 8px 16px;
+  border-radius: 30px;
+  border: 1.5px solid #e2e8f0;
+  background: white;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: #64748b;
+}
+
+.icd-filter-active {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: white;
+}
+
+.icd-panel {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th,
+table td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  text-transform: capitalize;
+}
+
+.icd-priority,
+.icd-status {
+  padding: 6px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+}
+
+.icd-priority-low {
+  background: #94a3b8;
+}
+.icd-priority-medium {
+  background: #f59e0b;
+}
+.icd-priority-high {
+  background: #f97316;
+}
+.icd-priority-critical {
+  background: #ef4444;
+}
+
+.icd-status-new,
+.icd-status-under_review {
+  background: #f59e0b;
+}
+.icd-status-citizen_verified,
+.icd-status-investigation_started {
+  background: #2563eb;
+}
+.icd-status-action_taken {
+  background: #7c3aed;
+}
+.icd-status-resolved {
+  background: #10b981;
+}
+.icd-status-rejected {
+  background: #64748b;
+}
+
+.icd-view-btn {
+  padding: 8px 16px;
+  background: #2563eb;
+  color: white;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.icd-view-btn:hover {
+  background: #1d4ed8;
+}
+
+.icd-detail {
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.icd-detail-map {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.icd-evidence {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.icd-evidence img,
+.icd-evidence video {
+  max-width: 200px;
+  border-radius: 10px;
+}
+
+.icd-call-btn {
+  display: inline-block;
+  padding: 10px 18px;
+  background: #10b981;
+  color: white;
+  border-radius: 10px;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.icd-action-box {
+  background: white;
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.icd-action-box h4 {
+  margin-bottom: 5px;
+}
+
+.icd-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.icd-action-box input,
+.icd-action-box select,
+.icd-action-box textarea {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-family: inherit;
+}
+
+.icd-pill-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.icd-pill {
+  padding: 8px 14px;
+  border-radius: 30px;
+  border: 1.5px solid #cbd5e1;
+  background: white;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.icd-pill-active {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: white;
+}
+
+.icd-toggle-row {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.icd-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.icd-file-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.icd-primary-btn {
+  padding: 10px 18px;
+  background: #2563eb;
+  color: white;
+  border-radius: 10px;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.icd-primary-btn:hover {
+  background: #1d4ed8;
+}
+
+.icd-primary-btn:disabled {
+  opacity: 0.6;
+}
+
+.icd-secondary-btn {
+  padding: 10px 18px;
+  background: #e2e8f0;
+  color: #334155;
+  border-radius: 10px;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.icd-reject-btn {
+  padding: 10px 18px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 10px;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.icd-resolution-summary {
+  background: #ecfdf5;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.icd-muted {
+  color: #64748b;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .icd-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,57 @@
+/*
+ * Wrapped in a layer (not removed/changed otherwise) so Tailwind's own
+ * margin/padding/box-sizing utilities - used only by the Police
+ * Registration wizard (components/policeSignup/*) - can win over this reset
+ * there. Zero effect anywhere else: `*` is already the lowest-specificity
+ * selector possible, so every other page's own (unlayered) CSS already beat
+ * it via specificity before, and still does now - unlayered rules always
+ * take priority over layered ones regardless of layer order.
+ */
+@layer legacy-reset {
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+
+}
+}
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+background:#F4F7FC;
+color:#1E293B;
+
+}
+
+a{
+
+text-decoration:none;
+
+}
+
+button{
+
+cursor:pointer;
+border:none;
+
+}
+
+input{
+
+outline:none;
+
+}
+
+img{
+
+max-width:100%;
+
+}

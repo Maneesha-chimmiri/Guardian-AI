@@ -1,0 +1,145 @@
+.crime-intel-page {
+  padding: 30px;
+  background: #f4f7fc;
+  min-height: 100vh;
+}
+
+.crime-intel-page h1 {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.crime-intel-page > p {
+  color: #64748b;
+  margin-bottom: 30px;
+}
+
+.crime-intel-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.crime-intel-side {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.crime-intel-card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+}
+
+.crime-intel-grid .crime-intel-card,
+.crime-intel-side .crime-intel-card {
+  margin-bottom: 0;
+}
+
+.crime-intel-card h3 {
+  margin-bottom: 15px;
+}
+
+.crime-intel-risk-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.crime-intel-risk-header h2 {
+  font-size: 40px;
+}
+
+.crime-risk-badge {
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+}
+
+.crime-intel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.crime-intel-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  text-transform: capitalize;
+}
+
+.crime-report-form {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.crime-report-form select {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  text-transform: capitalize;
+}
+
+.crime-report-form input {
+  flex: 1;
+  min-width: 260px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th,
+table td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  text-transform: capitalize;
+}
+
+.crime-otp-box {
+  margin-top: 15px;
+  padding: 15px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 12px;
+}
+
+.crime-otp-box p {
+  color: #9a3412;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.crime-otp-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.crime-otp-row input {
+  flex: 1;
+  min-width: 160px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+@media (max-width: 1000px) {
+  .crime-intel-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,209 @@
+.mic-page {
+  padding: 30px;
+  background: #f4f7fc;
+  min-height: 100vh;
+}
+
+.mic-page h1 {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.mic-page > p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.mic-card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+}
+
+.mic-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.mic-case-id {
+  color: #64748b;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.mic-status-badge {
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.mic-status-new,
+.mic-status-under_review {
+  background: #f59e0b;
+}
+
+.mic-status-citizen_verified,
+.mic-status-investigation_started {
+  background: #2563eb;
+}
+
+.mic-status-action_taken {
+  background: #7c3aed;
+}
+
+.mic-status-resolved {
+  background: #10b981;
+}
+
+.mic-status-rejected {
+  background: #64748b;
+}
+
+.mic-description {
+  color: #475569;
+  margin-bottom: 10px;
+}
+
+.mic-officer {
+  font-size: 13px;
+  color: #2563eb;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.mic-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 15px 0;
+  padding: 15px;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.mic-timeline-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.mic-timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+
+.mic-step-done {
+  color: #10b981;
+  font-weight: 600;
+}
+
+.mic-step-done .mic-timeline-dot {
+  background: #10b981;
+}
+
+.mic-rejected-banner {
+  margin: 15px 0;
+  padding: 15px;
+  background: #f1f5f9;
+  border-radius: 12px;
+  color: #475569;
+  font-size: 14px;
+}
+
+.mic-feedback-form {
+  margin-top: 15px;
+  padding: 20px;
+  background: #eff6ff;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mic-feedback-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e40af;
+  margin-top: 8px;
+}
+
+.mic-feedback-form textarea {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-family: inherit;
+}
+
+.mic-stars {
+  display: flex;
+  gap: 4px;
+}
+
+.mic-star {
+  font-size: 24px;
+  color: #cbd5e1;
+  background: none;
+}
+
+.mic-star-filled {
+  color: #f59e0b;
+}
+
+.mic-pill-row {
+  display: flex;
+  gap: 10px;
+}
+
+.mic-pill {
+  padding: 8px 16px;
+  border-radius: 30px;
+  border: 1.5px solid #cbd5e1;
+  background: white;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: #475569;
+}
+
+.mic-pill-active {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: white;
+}
+
+.mic-submit-btn {
+  margin-top: 10px;
+  padding: 12px 20px;
+  background: #2563eb;
+  color: white;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.mic-submit-btn:hover {
+  background: #1d4ed8;
+}
+
+.mic-submit-btn:disabled {
+  opacity: 0.6;
+}
+
+.mic-feedback-done {
+  margin-top: 10px;
+  color: #10b981;
+  font-weight: 600;
+  font-size: 13px;
+}

@@ -1,0 +1,121 @@
+.admin-dashboard {
+  padding: 30px;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+}
+
+.admin-card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+  text-align: center;
+}
+
+.users-table {
+  margin-top: 30px;
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+}
+
+.users-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table th,
+.users-table td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  text-transform: capitalize;
+}
+
+.admin-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-view-btn,
+.admin-approve-btn,
+.admin-reject-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+}
+
+.admin-view-btn {
+  background: #2563eb;
+}
+
+.admin-view-btn:hover {
+  background: #1d4ed8;
+}
+
+.admin-approve-btn {
+  background: #10b981;
+}
+
+.admin-approve-btn:hover {
+  background: #059669;
+}
+
+.admin-reject-btn {
+  background: #ef4444;
+}
+
+.admin-reject-btn:hover {
+  background: #dc2626;
+}
+
+.admin-approve-btn:disabled,
+.admin-reject-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-docs {
+  display: flex;
+  gap: 25px;
+  padding: 15px;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.admin-docs img {
+  max-width: 220px;
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+.boundary-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.boundary-form-grid button {
+  grid-column: span 2;
+}
+
+@media (max-width: 900px) {
+  .boundary-form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .boundary-form-grid button {
+    grid-column: span 2;
+  }
+}

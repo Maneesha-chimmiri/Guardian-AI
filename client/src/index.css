@@ -1,0 +1,29 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+@import "./styles/global.css";
+@import "./styles/variables.css";
+
+body{
+
+background:#F4F7FC;
+
+}
+
+::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#2563EB;
+border-radius:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#F1F5F9;
+
+}

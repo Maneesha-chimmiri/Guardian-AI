@@ -1,0 +1,156 @@
+.crime-dashboard {
+  padding: 30px;
+}
+
+.crime-dashboard > p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.crime-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.crime-stats-card {
+  background: white;
+  padding: 22px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.crime-stats-icon {
+  width: 55px;
+  height: 55px;
+  min-width: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 15px;
+  font-size: 22px;
+  color: white;
+}
+
+.crime-stats-card h2 {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.crime-stats-card p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.crime-dashboard-panel {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+}
+
+.crime-dashboard-panel h2 {
+  margin-bottom: 20px;
+}
+
+.crime-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.crime-dashboard-grid .crime-dashboard-panel {
+  margin-bottom: 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table th,
+table td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  text-transform: capitalize;
+}
+
+.risk-pill {
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+}
+
+.risk-low {
+  background: #10b981;
+}
+
+.risk-medium {
+  background: #f59e0b;
+}
+
+.risk-high {
+  background: #f97316;
+}
+
+.risk-very_high {
+  background: #ef4444;
+}
+
+.crime-witness-btn {
+  padding: 8px 16px;
+  background: #2563eb;
+  color: white;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.crime-witness-btn:hover {
+  background: #1d4ed8;
+}
+
+.witness-reports {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px;
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.witness-report {
+  padding: 10px;
+  background: white;
+  border-radius: 10px;
+}
+
+.witness-score {
+  color: #64748b;
+  font-size: 13px;
+}
+
+@media (max-width: 1200px) {
+  .crime-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1000px) {
+  .crime-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .crime-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

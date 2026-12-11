@@ -1,0 +1,10 @@
+/*
+ * Tailwind is used ONLY by the new Police Registration wizard
+ * (components/policeSignup/*). Every other page in this app is hand-styled
+ * CSS that assumes normal browser default styles - so we deliberately import
+ * just Tailwind's theme tokens + utility classes and SKIP preflight (its
+ * global reset of margins/box-sizing/buttons/inputs/etc). Importing preflight
+ * would silently change default element styling across the entire app.
+ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);

@@ -1,0 +1,155 @@
+.profile-page {
+  position: relative;
+  padding: 70px 30px 40px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #1e3a8a, #4f46e5, #7c3aed);
+  background-size: 200% 200%;
+  animation: profile-gradient-shift 18s ease infinite;
+  overflow: hidden;
+  min-height: 600px;
+}
+
+@keyframes profile-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.profile-bg-icon {
+  position: absolute;
+  color: white;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.profile-bg-icon-1 {
+  font-size: 240px;
+  top: -50px;
+  right: -50px;
+}
+
+.profile-bg-icon-2 {
+  font-size: 150px;
+  bottom: -30px;
+  left: -20px;
+}
+
+.profile-bg-icon-3 {
+  font-size: 90px;
+  top: 45%;
+  right: 12%;
+}
+
+.profile-avatar {
+  position: relative;
+  z-index: 2;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: white;
+  color: #2563eb;
+  font-size: 38px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 5px solid white;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.profile-card {
+  position: relative;
+  z-index: 2;
+  background: white;
+  border-radius: 20px;
+  padding: 30px 35px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  margin: 0 auto 25px;
+  max-width: 420px;
+}
+
+.profile-card h2 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.profile-role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.profile-role-badge.citizen {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.profile-role-badge.police {
+  background: #f5f3ff;
+  color: #7c3aed;
+}
+
+.profile-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #64748b;
+}
+
+.profile-stats-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.profile-stat-card {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  font-size: 26px;
+  color: #2563eb;
+  transition: 0.3s;
+}
+
+.profile-stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.profile-stat-card h3 {
+  font-size: 24px;
+  margin-bottom: 4px;
+  color: #0f172a;
+}
+
+.profile-stat-card p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .profile-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,109 @@
+.report-intel-page {
+  padding: 30px;
+  background: #f4f7fc;
+  min-height: 100vh;
+}
+
+.report-intel-page h1 {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.report-intel-page > p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.report-intel-card {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.report-intel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.report-intel-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.report-intel-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.report-intel-field input,
+.report-intel-field select,
+.report-intel-page textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-family: inherit;
+}
+
+.report-intel-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #475569;
+}
+
+.report-intel-map {
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.report-intel-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+.report-intel-upload span {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.report-intel-upload small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.report-intel-submit {
+  padding: 14px 25px;
+  background: #2563eb;
+  color: white;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.report-intel-submit:hover {
+  background: #1d4ed8;
+}
+
+.report-intel-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .report-intel-grid {
+    grid-template-columns: 1fr;
+  }
+}
