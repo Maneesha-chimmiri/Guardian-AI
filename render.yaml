@@ -1,0 +1,35 @@
+# Render Blueprint - backend API (free plan). Frontend is on Vercel, DB on MongoDB Atlas.
+services:
+  - type: web
+    name: guardian-ai-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: MONGO_URI        # MongoDB Atlas connection string
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: JWT_POLICE_EXPIRES_IN
+        value: 12h
+      - key: CLIENT_URL       # your Vercel URL, no trailing slash
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: 587
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: SOS_TIMEZONE
+        value: Asia/Kolkata

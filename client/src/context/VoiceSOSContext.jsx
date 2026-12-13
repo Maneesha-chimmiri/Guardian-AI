@@ -32,7 +32,9 @@ function VoiceSOSProvider({ children }) {
   const recorderRef = useRef(null);
 
   const isCitizen = user?.role === "citizen";
-  const active = isCitizen && enabled;
+  // Voice SOS needs the AI service; if it isn't deployed (no VITE_ML_URL), stay idle
+  // instead of failing every 3-second chunk.
+  const active = isCitizen && enabled && Boolean(import.meta.env.VITE_ML_URL);
 
   const setEnabled = (value) => {
     localStorage.setItem(STORAGE_KEY, value ? "true" : "false");
