@@ -30,9 +30,29 @@ const boundaryRoutes = require('./routes/boundaryRoutes');
 const app = express();
 const server = http.createServer(app);
 
+// Behind a reverse proxy (Render, Heroku...) req.ip would be the proxy's address
+// for every visitor, collapsing all rate limits and device checks into one bucket.
+// Set TRUST_PROXY=1 in production so Express reads the real client IP.
+if (process.env.TRUST_PROXY) {
+  const tp = Number(process.env.TRUST_PROXY);
+  app.set('trust proxy', Number.isNaN(tp) ? process.env.TRUST_PROXY : tp);
+}
+
+// CLIENT_URL may hold several comma-separated origins (e.g. production + preview
+// deployments). Trailing slashes are ignored so "https://x.vercel.app/" still matches.
+const allowedOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((o) => o.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+const corsOrigin = (origin, cb) => {
+  // no Origin header = same-origin / curl / health checks
+  if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ''))) return cb(null, true);
+  return cb(null, false);
+};
+
 const io = new Server(server, {
   cors: {
-    origin: process.env.CLIENT_URL,
+    origin: corsOrigin,
     credentials: true,
   },
 });
@@ -41,7 +61,7 @@ app.set('io', io);
 
 app.use(
   cors({
-    origin: process.env.CLIENT_URL,
+    origin: corsOrigin,
     credentials: true,
   })
 );

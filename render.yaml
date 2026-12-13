@@ -19,7 +19,9 @@ services:
         value: 7d
       - key: JWT_POLICE_EXPIRES_IN
         value: 12h
-      - key: CLIENT_URL       # your Vercel URL, no trailing slash
+      - key: TRUST_PROXY      # Render sits behind a proxy; needed for correct client IPs
+        value: 1
+      - key: CLIENT_URL       # your Vercel URL (comma-separate several origins)
         sync: false
       - key: SMTP_HOST
         value: smtp.gmail.com
