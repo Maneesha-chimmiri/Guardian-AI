@@ -3,6 +3,7 @@ const EmergencyContact = require('../models/EmergencyContact');
 const AppError = require('../utils/AppError');
 const catchAsync = require('../utils/catchAsync');
 const { sendSOSAlerts, isSmsConfigured } = require('../utils/sms');
+const { sendSOSEmails, isEmailConfigured } = require('../utils/email');
 const { assessReport, recordCancellation } = require('../utils/trustEngine');
 const { recordDeviceSighting } = require('../utils/deviceIntelligence');
 const { findBoundaryForLocation } = require('../utils/boundaryEngine');
@@ -29,7 +30,7 @@ const toAlertPayload = (alert) => ({
 // It's still run through the AI Decision Engine afterwards purely for police
 // dashboard visibility.
 const createAlert = catchAsync(async (req, res, next) => {
-  const { lat, lng, message } = req.body;
+  const { lat, lng, message, locationSource, locationCapturedAt } = req.body;
 
   if (lat === undefined || lng === undefined) {
     return next(new AppError('lat and lng are required', 400));
@@ -42,6 +43,8 @@ const createAlert = catchAsync(async (req, res, next) => {
     lat,
     lng,
     message: message || undefined,
+    locationSource: locationSource === 'last_known' ? 'last_known' : 'current',
+    locationCapturedAt: locationCapturedAt && !isNaN(new Date(locationCapturedAt)) ? new Date(locationCapturedAt) : undefined,
     status: 'active',
     boundaryId: boundary ? boundary._id : null,
     withinJurisdiction: Boolean(boundary),
@@ -78,22 +81,48 @@ const createAlert = catchAsync(async (req, res, next) => {
 
   const contacts = await EmergencyContact.find({ user: req.user.id });
   let smsResults = [];
+  let emailResults = [];
   if (contacts.length) {
-    smsResults = await sendSOSAlerts(contacts, {
-      userName: alert.user.name,
-      lat: alert.lat,
-      lng: alert.lng,
-    });
+    const smsContacts = contacts.filter((c) => c.phone);
+    [smsResults, emailResults] = await Promise.all([
+      smsContacts.length
+        ? sendSOSAlerts(smsContacts, { userName: alert.user.name, lat: alert.lat, lng: alert.lng })
+        : [],
+      sendSOSEmails(contacts, {
+        userName: alert.user.name,
+        message: alert.message,
+        lat: alert.lat,
+        lng: alert.lng,
+        locationSource: alert.locationSource,
+        triggeredAt: alert.createdAt,
+      }),
+    ]);
     smsResults
       .filter((r) => !r.ok)
       .forEach((r) => console.error(`[sms] Failed to alert ${r.contact} (${r.phone}): ${r.error}`));
+    emailResults
+      .filter((r) => !r.ok)
+      .forEach((r) => console.error(`[email] Failed to alert ${r.contact} (${r.email}): ${r.error}`));
   }
+
+  const emailFailed = emailResults.filter((r) => !r.ok);
+  console.log(
+    `[sos] alert ${alert._id} by ${alert.user.name}: police notified; ` +
+      `emails ${emailResults.length - emailFailed.length}/${emailResults.length} sent; ` +
+      `location=${alert.locationSource}`
+  );
 
   res.status(201).json({
     ...toAlertPayload(alert),
+    locationSource: alert.locationSource,
     smsEnabled: isSmsConfigured,
     contactsTotal: contacts.length,
     contactsNotified: smsResults.filter((r) => r.ok).length,
+    emailEnabled: isEmailConfigured,
+    emailContactsTotal: emailResults.length,
+    emailsSent: emailResults.length - emailFailed.length,
+    emailsFailed: emailFailed.map((r) => ({ contact: r.contact, email: r.email, error: r.error })),
+    smsStatus: isSmsConfigured ? 'enabled' : 'not_configured',
   });
 });
 

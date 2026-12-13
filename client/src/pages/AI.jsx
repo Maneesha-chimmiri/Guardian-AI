@@ -3,6 +3,8 @@ import toast from "react-hot-toast";
 import DashboardLayout from "../layouts/DashboardLayout";
 import { detectWeapon, detectVoiceDistress, sendChatMessage, getAiStatus } from "../services/aiService";
 import { triggerSOS } from "../services/sosService";
+import { getSOSLocation } from "../services/locationService";
+import { showSOSStatus } from "../utils/sosFeedback";
 import { useLocation } from "../hooks/useLocation";
 import "./AI.css";
 
@@ -93,13 +95,14 @@ function AI() {
   };
 
   const handleAutoSOS = async () => {
-    if (!location) {
-      toast.error("Location not available yet");
-      return;
-    }
     try {
-      await triggerSOS({ lat: location.lat, lng: location.lng, message: "AI voice-distress auto SOS" });
-      toast.success("SOS sent based on AI voice detection");
+      const loc = await getSOSLocation();
+      if (!loc) {
+        toast.error("Location not available");
+        return;
+      }
+      const alert = await triggerSOS({ ...loc, message: "AI voice-distress auto SOS" });
+      showSOSStatus(alert);
     } catch {
       toast.error("Failed to send SOS");
     }

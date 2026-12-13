@@ -5,6 +5,10 @@ const sosAlertSchema = new mongoose.Schema(
     user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     lat: { type: Number, required: true },
     lng: { type: Number, required: true },
+    // 'current' = fresh GPS fix at trigger time; 'last_known' = cached fallback
+    // used when GPS was denied/unavailable.
+    locationSource: { type: String, enum: ['current', 'last_known'], default: 'current' },
+    locationCapturedAt: { type: Date },
     message: { type: String, default: 'Emergency SOS triggered' },
     status: {
       type: String,

@@ -14,7 +14,7 @@ Three connected experiences — a **Citizen app**, a **Police dashboard**, and a
 
 | Feature | What it does |
 |---|---|
-| **SOS Emergency Alerts** | One-tap SOS button creates an alert with live GPS location, pushed instantly to every connected police client over Socket.IO, plus SMS to emergency contacts via Twilio (skipped silently, never blocking, if Twilio credentials aren't configured). |
+| **SOS Emergency Alerts** | One-tap SOS button creates an alert with live GPS location, pushed instantly to every connected police client over Socket.IO, plus an email (name, message, time, coordinates and a Google Maps link, marked as current or last-known location) to every emergency contact the citizen has registered, sent through SMTP. SMS via Twilio is optional. Neither channel ever blocks the police alert. |
 | **Voice-Activated SOS** | Each citizen registers a personal trigger phrase (e.g. "help me"). The app listens continuously in the background and auto-fires the same SOS alert the moment it hears that phrase — no button press needed. |
 | **Shake-to-Trigger SOS** | Opt-in motion-based trigger using the device's accelerometer. A detected shake opens a 3-second, vibrating, cancellable countdown before firing the same SOS alert — a deliberate safety margin against a dropped phone or a workout, not an instant fire. Handles iOS's explicit motion-permission prompt. |
 | **Emergency Contacts** | Citizens maintain a contacts list that's automatically texted (via Twilio) whenever they trigger an SOS, with the citizen's name and a live Google Maps link. |
@@ -219,6 +219,8 @@ Sign up as a **citizen** or **police** account from the app's signup page — th
 | `MONGO_URI` | MongoDB connection string |
 | `JWT_SECRET` / `JWT_EXPIRES_IN` / `JWT_POLICE_EXPIRES_IN` | Auth token signing (police tokens use a shorter default expiry) |
 | `CLIENT_URL` | Allowed CORS origin for the frontend |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `SMTP_FROM` | One shared sender account for SOS emails (e.g. Gmail with an App Password). Leave blank to disable email alerts |
+| `SOS_TIMEZONE` | Timezone shown in SOS emails (default `Asia/Kolkata`) |
 | `TWILIO_ACCOUNT_SID` / `TWILIO_AUTH_TOKEN` / `TWILIO_PHONE_NUMBER` | Optional — leave blank to disable SMS (SOS still works, emergency-contact texting and OTP delivery just silently skip) |
 
 **`client/.env`**
@@ -228,11 +230,3 @@ Sign up as a **citizen** or **police** account from the app's signup page — th
 | `VITE_API_URL` | Base URL of the API server |
 | `VITE_SOCKET_URL` | Base URL for the Socket.IO connection |
 | `VITE_ML_URL` | Base URL of the ML microservice |
-
----
-
-## Team
-
-**Team Code100** — K. Praveen Kumar *(add remaining team members before submission)*
-
-Submitted for the **Prakasam Police Hackathon**, problem statement track: *Women, Child & Senior Citizen Safety*.

@@ -7,7 +7,7 @@ import "./EmergencyContacts.css";
 
 function EmergencyContacts() {
   const [contacts, setContacts] = useState([]);
-  const [form, setForm] = useState({ name: "", phone: "", relation: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", relation: "" });
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -20,7 +20,7 @@ function EmergencyContacts() {
     try {
       const created = await addContact(form);
       setContacts((prev) => [...prev, created]);
-      setForm({ name: "", phone: "", relation: "" });
+      setForm({ name: "", email: "", phone: "", relation: "" });
       toast.success("Contact added");
     } catch (err) {
       toast.error(err.response?.data?.message || "Failed to add contact");
@@ -44,10 +44,10 @@ function EmergencyContacts() {
       <div className="contacts-page">
         <h1 style={{ marginBottom: "10px" }}>Emergency Contacts</h1>
         <p style={{ color: "#64748B", marginBottom: "5px" }}>
-          These contacts get a text with your live location whenever you trigger an SOS.
+          These contacts get an email with your message and live location whenever you trigger an SOS.
         </p>
         <p style={{ color: "#94A3B8", fontSize: "13px", marginBottom: "25px" }}>
-          Phone numbers must include the country code (e.g. +91 for India, +1 for US).
+          Phone is optional (for SMS); if added it must include the country code (e.g. +91 for India, +1 for US).
         </p>
 
         <form className="contact-card" style={{ marginBottom: "25px", display: "flex", gap: "15px", flexWrap: "wrap" }} onSubmit={handleAdd}>
@@ -59,11 +59,18 @@ function EmergencyContacts() {
             required
           />
           <input
-            placeholder="Phone, e.g. +919876543210"
+            type="email"
+            placeholder="Email, e.g. mom@example.com"
+            value={form.email}
+            onChange={(e) => setForm({ ...form, email: e.target.value })}
+            style={{ flex: 1, padding: "12px", border: "1px solid #ddd", borderRadius: "10px" }}
+            required
+          />
+          <input
+            placeholder="Phone (optional), e.g. +919876543210"
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
             style={{ flex: 1, padding: "12px", border: "1px solid #ddd", borderRadius: "10px" }}
-            required
           />
           <input
             placeholder="Relation"

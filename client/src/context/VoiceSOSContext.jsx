@@ -3,6 +3,8 @@ import toast from "react-hot-toast";
 import { useAuth } from "./AuthContext";
 import { detectVoiceDistress } from "../services/aiService";
 import { triggerSOS } from "../services/sosService";
+import { getSOSLocation } from "../services/locationService";
+import { showSOSStatus } from "../utils/sosFeedback";
 
 const VoiceSOSContext = createContext();
 
@@ -10,20 +12,6 @@ const STORAGE_KEY = "voiceSosEnabled";
 const CHUNK_MS = 3000;
 const COOLDOWN_MS = 15000;
 const FAILURE_TOAST_THRESHOLD = 3;
-
-function getCurrentPosition() {
-  return new Promise((resolve, reject) => {
-    if (!navigator.geolocation) {
-      reject(new Error("Geolocation not supported"));
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-      reject,
-      { enableHighAccuracy: true }
-    );
-  });
-}
 
 // Mounted once at the app root. For the lifetime of a logged-in citizen
 // session it listens continuously for their registered SOS trigger phrase
@@ -77,14 +65,13 @@ function VoiceSOSProvider({ children }) {
           lastTriggerAt = Date.now();
           setStatus(`triggered:${result.matched_keyword}`);
 
-          const location = await getCurrentPosition().catch(() => null);
+          const location = await getSOSLocation();
           if (location) {
-            await triggerSOS({
-              lat: location.lat,
-              lng: location.lng,
+            const alert = await triggerSOS({
+              ...location,
               message: `Voice SOS triggered: "${result.matched_keyword}" detected`,
             });
-            toast.success(`Voice SOS sent — heard "${result.matched_keyword}"`);
+            showSOSStatus(alert);
           } else {
             toast.error("Voice trigger heard, but couldn't get your location — SOS not sent");
           }

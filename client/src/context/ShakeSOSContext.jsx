@@ -2,6 +2,8 @@ import { createContext, useContext, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useAuth } from "./AuthContext";
 import { triggerSOS } from "../services/sosService";
+import { getSOSLocation } from "../services/locationService";
+import { showSOSStatus } from "../utils/sosFeedback";
 
 const ShakeSOSContext = createContext();
 
@@ -13,20 +15,6 @@ const SHAKE_COUNT_TRIGGER = 3; // need 3 crossings inside the window to count as
 const COUNTDOWN_MS = 3000;
 const COOLDOWN_MS = 15000;
 const COUNTDOWN_TOAST_ID = "shake-sos-countdown";
-
-function getCurrentPosition() {
-  return new Promise((resolve, reject) => {
-    if (!navigator.geolocation) {
-      reject(new Error("Geolocation not supported"));
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-      reject,
-      { enableHighAccuracy: true }
-    );
-  });
-}
 
 const motionSupported = typeof window !== "undefined" && typeof DeviceMotionEvent !== "undefined";
 
@@ -117,26 +105,17 @@ function ShakeSOSProvider({ children }) {
       lastTriggerAt = Date.now();
       setStatus("triggered");
       try {
-        const location = await getCurrentPosition().catch(() => null);
+        const location = await getSOSLocation();
         if (!location) {
           toast.error("Shake detected, but couldn't get your location — SOS not sent");
         } else {
           const alert = await triggerSOS({
-            lat: location.lat,
-            lng: location.lng,
+            ...location,
             message: "Shake SOS triggered",
           });
           // Same response-shape branching as SOSButton.jsx, so shake-triggered
           // alerts give the same accurate contacts-notified feedback.
-          if (!alert.smsEnabled) {
-            toast.success("SOS sent to police. Emergency contact texting isn't set up yet.");
-          } else if (alert.contactsTotal === 0) {
-            toast.success("SOS sent to police. Add emergency contacts to also alert them by SMS.");
-          } else if (alert.contactsNotified === alert.contactsTotal) {
-            toast.success(`SOS sent — ${alert.contactsNotified} emergency contact(s) texted.`);
-          } else {
-            toast.error(`SOS sent, but only ${alert.contactsNotified}/${alert.contactsTotal} contacts could be texted.`);
-          }
+          showSOSStatus(alert);
         }
       } catch (err) {
         toast.error(err.response?.data?.message || "Failed to send SOS");

@@ -20,7 +20,8 @@ function EmergencyContacts({ contacts, onDelete }) {
         <div className="contact-card" key={contact._id}>
           <div>
             <h3>{contact.name}</h3>
-            <p>{contact.phone}</p>
+            <p>{contact.email}</p>
+            {contact.phone && <p>{contact.phone}</p>}
             <p>{contact.relation}</p>
           </div>
 

@@ -1,7 +1,7 @@
 import api from "./api";
 
-export function triggerSOS({ lat, lng, message }) {
-  return api.post("/sos", { lat, lng, message }).then((res) => res.data);
+export function triggerSOS({ lat, lng, message, locationSource, locationCapturedAt }) {
+  return api.post("/sos", { lat, lng, message, locationSource, locationCapturedAt }).then((res) => res.data);
 }
 
 export function getActiveSOS() {

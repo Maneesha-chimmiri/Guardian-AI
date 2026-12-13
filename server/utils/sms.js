@@ -31,6 +31,8 @@ const sendSMS = async (to, body) => {
 // SOS location. Runs all sends concurrently and returns a per-contact result
 // list so the caller can log failures without anything throwing.
 const sendSOSAlerts = async (contacts, { userName, lat, lng }) => {
+  // No credentials = no SMS attempt (and no cost). Report nothing as sent.
+  if (!isConfigured) return [];
   const mapLink = `https://www.google.com/maps?q=${lat},${lng}`;
   const body = `EMERGENCY ALERT: ${userName} has triggered an SOS via Guardian AI. Their live location: ${mapLink}`;
 

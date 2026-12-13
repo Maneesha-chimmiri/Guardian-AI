@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { cacheLocation } from "../services/locationService";
 
 const ERROR_CODE_BY_GEOLOCATION_CODE = {
   1: "PERMISSION_DENIED",
@@ -19,6 +20,7 @@ export function useLocation({ watch = false } = {}) {
     }
 
     const onSuccess = (pos) => {
+      cacheLocation(pos.coords.latitude, pos.coords.longitude);
       setLocation({
         lat: pos.coords.latitude,
         lng: pos.coords.longitude,
